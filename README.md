@@ -1,86 +1,90 @@
 # KryonBD — Electronics Storefront
 
-KryonBD is a responsive, interactive electronics store inspired by premium tech retail experiences. It presents a flagship product catalog with a modern storefront, detailed product pages, shopping tools, checkout, account history, and a hidden management console.
+KryonBD is a modern electronics shopping website for discovering and purchasing smartphones, laptops, audio products, wearables, cameras, gaming gear, and accessories.
 
-The project is primarily a front-end demo built as a single-page website. Customer and admin data are stored in the browser with `localStorage`, so it can run without a database or server setup.
+The website combines a polished storefront with a complete demo shopping experience: customers can search the catalog, compare products, save favorites, build a shopping bag, apply promo codes, enter delivery details, and place an order. A separate hidden admin portal lets the store owner manage orders, products, pricing, stock, promotions, and admin credentials.
+
+This project runs entirely in the browser and is suitable for demos, portfolio projects, and front-end e-commerce prototypes. Product and order data are saved with `localStorage`, so no database or server is required for local use.
+
+## Website at a Glance
+
+| Area | What customers or store owners can do |
+| --- | --- |
+| Product catalog | Browse 80+ products, filter by category or brand, and search by name |
+| Product pages | View specifications and prices, select color/storage options, and see stock |
+| Shopping tools | Add items to the bag, create a wishlist, or compare up to three devices |
+| Checkout | Enter delivery information, choose Dhaka or outside-Dhaka delivery, and select a payment option |
+| Account | View saved devices and check locally recorded orders and their status |
+| Admin console | Manage orders, inventory, prices, promotions, and admin credentials from `/admin` |
 
 ## What the Website Offers
 
-### Product Discovery
+### Find and Explore Products
 
-- Browse a catalog of more than 80 electronics products across:
-  - Smartphones
-  - Laptops and tablets
-  - Audio devices
-  - Wearables
-  - Gaming gear
-  - Cameras
-  - Accessories
-- Filter products by category or brand.
-- Sort and refine products by price and other shop controls.
-- Search products by name, brand, or category through a liquid-glass search overlay.
-- Open quick category and flash-deal flyouts for faster browsing.
+- Browse devices from brands such as Apple, Samsung, iQOO, Nothing, Sony, and more.
+- Search for a product by name, brand, or category.
+- Filter the shop by electronics category or brand.
+- Browse flash deals and quick category lists.
+- Open a detailed product page with descriptions, ratings, specifications, and available stock.
 
-### Product Details
+### Choose and Save Devices
 
-- View product descriptions, ratings, stock, specifications, and original/discounted prices.
-- Choose available colors or finishes.
-- Choose available storage or configuration options.
-- Compare selected devices in a side-by-side comparison view.
+- Select a product's color or finish.
+- Select storage or configuration options where available.
+- Add a device to the shopping bag.
 - Save devices to a wishlist.
-- Add devices to the shopping bag with the selected finish and configuration.
+- Compare important products side by side.
 
-### Shopping Bag and Checkout
+### Shop and Place an Order
 
-- Review bag items, quantities, finishes, and configurations.
-- Update item quantities or remove products.
-- Apply percentage or flat-value promo codes.
-- Choose delivery inside or outside Dhaka.
-- See an itemized subtotal, discount, shipping cost, and final total.
-- Enter customer name, Bangladesh mobile number, email, and delivery address.
-- Choose a payment method:
+- Review bag items and update quantities.
+- Remove items when needed.
+- Apply a percentage or fixed-value promo code.
+- Choose delivery inside Dhaka or outside Dhaka.
+- Enter name, mobile number, email, and delivery address.
+- Place an order using:
   - Cash on Delivery
   - bKash
   - Nagad
   - Card / SSLCommerz
 
-> The payment options are included as a storefront demo. They do not process live payments until connected to real payment gateways.
+> These payment choices are part of the front-end demo. Live payment processing requires a real payment gateway integration.
 
-### Account and Order Tracking
+### View Saved and Purchased Items
 
-- View saved wishlist items.
+- See all wishlist items in one place.
 - View orders created through checkout.
-- Review order IDs, totals, dates, payment methods, and current status.
-- Track status changes between Processing, Confirmed, Shipped, Delivered, and Cancelled.
+- Check order IDs, dates, totals, payment methods, and status.
+- Follow statuses from Processing and Confirmed to Shipped, Delivered, or Cancelled.
 
-### Store Experience
+### Enjoy a Complete Store Experience
 
-- Responsive desktop and mobile layouts.
-- Automatic day/night appearance with manual theme controls.
-- Animated navigation, product cards, badges, banners, and page transitions.
-- Mobile navigation dock.
-- Customer reviews and trust information.
-- Free-shipping, return, secure-payment, and support messaging.
+- Use responsive layouts on desktop and mobile devices.
+- Switch automatically or manually between day and night themes.
+- Use animated navigation, product cards, badges, banners, and page transitions.
+- Navigate quickly through the mobile bottom dock.
+- View customer reviews and shopping trust information.
 
 ## Hidden Admin Console
 
-KryonBD includes a private `/admin` portal for store management. It is not linked from the public storefront navigation.
+KryonBD has a private `/admin` portal for store management. It is not linked from the public storefront navigation.
 
-The admin console provides:
+The console allows the store owner to:
 
-- Order overview and recorded revenue.
-- Order status management.
-- Active catalog and low-stock summaries.
-- Product search, price, original-price, and inventory editing.
-- Publishing of custom products.
-- Percentage or flat-value promo code creation.
-- Promo activation, pausing, and deletion.
-- Admin ID and password setup or updates.
-- A sign-in and sign-out flow.
+- View recorded revenue and order totals.
+- Change order status.
+- Monitor active products and low-stock items.
+- Search the catalog.
+- Update product prices and inventory.
+- Publish custom products.
+- Create percentage or fixed-value promo codes.
+- Activate, pause, or delete promotions.
+- Set up or change the admin ID and password.
+- Sign in and sign out of the management portal.
 
-Admin credentials are SHA-256 hashed and stored in the browser. This protects casual demo access but is **not** a production authentication system: it has no secure server session, role-based authorization, or multi-user identity provider.
+Admin credentials are hashed with SHA-256 and stored in the browser. This is useful for a local demo, but it is not a production authentication system. A live store needs secure server sessions and a backend authorization service.
 
-## Tech Stack
+## Technology
 
 - HTML5
 - CSS3
@@ -89,7 +93,7 @@ Admin credentials are SHA-256 hashed and stored in the browser. This protects ca
 - SHA-256 Web Crypto API for demo admin credential hashing
 - Vercel static-host configuration
 
-No framework or external build process is required.
+No framework or build process is required.
 
 ## Project Structure
 
@@ -98,7 +102,7 @@ No framework or external build process is required.
 ├── index.html       # Main interactive storefront
 ├── vercel.json      # Vercel routing, caching, and security headers
 ├── README.md        # Project documentation
-├── web_images/      # Storefront product and website images
+├── web_images/      # Product and storefront images
 └── standalone/
     └── index.html   # Standalone copy of the website
 ```
@@ -110,62 +114,63 @@ No framework or external build process is required.
 1. Open the project folder in VS Code.
 2. Install the **Live Server** extension by Ritwick Dey.
 3. Right-click `index.html` and choose **Open with Live Server**, or click **Go Live**.
-4. Open the displayed local URL in a browser.
+4. Open the local address shown in the browser.
 
-The main storefront can also be opened directly from `index.html`, though a local web server is recommended for consistent routing and browser behavior.
+The website can also be opened directly from `index.html`, but a local web server is recommended.
 
 ### Admin Portal
 
 - Local: `http://127.0.0.1:5500/#/admin` or `http://127.0.0.1:5500/admin`
 - Vercel: `https://your-site.vercel.app/admin`
 
-On the first admin visit, create an Admin ID and password. Use the Admin ID & Password tab to change credentials later.
+On the first admin visit, create an Admin ID and password. The Admin ID & Password tab is used to change credentials later.
 
 ## Deploy to Vercel
 
-### From GitHub
+### Deploy from GitHub
 
 1. Push or update this repository on GitHub.
 2. Import the repository in Vercel.
-3. Leave the framework preset as **Other**.
+3. Choose **Other** as the framework preset.
 4. Deploy the project.
 
-### From the Vercel CLI
+### Deploy with Vercel CLI
 
 ```bash
 npx vercel --prod
 ```
 
-The `/admin` route is handled by `vercel.json` and serves the main single-page application.
+The `/admin` route is handled by `vercel.json` and opens the main single-page application.
 
 ## Data and Persistence
 
-This version stores demo state in browser `localStorage` under KryonBD-specific keys, including:
+The demo stores information in browser `localStorage`, including:
 
 - Shopping bag
 - Wishlist
-- Product comparison selections
+- Product comparisons
 - Customer orders
-- Store promos
+- Store promotions
 - Product overrides and custom products
 - Admin account and session state
 - Theme preference
 
-Data is specific to the current browser and origin. Clearing browser storage removes the saved demo state, and changes do not automatically synchronize between devices or users.
+Saved data belongs to the current browser and website origin. Clearing browser storage removes it, and changes do not synchronize between browsers or devices.
 
-## Production Limitations
+## Before Using It in Production
 
-Before using this project as a live e-commerce store, connect it to a backend and add:
+A live e-commerce deployment would need:
 
-- Real user authentication and server-side authorization
+- Real customer and admin authentication
+- Server-side authorization
 - A database or commerce CMS
-- Inventory and order persistence
-- Secure live payment gateway integration
-- Order confirmation and delivery notifications
+- Secure inventory and order storage
+- Live payment gateway integration
+- Order and delivery notifications
 - Server-side promo validation
 - Admin and customer audit logs
-- Real shipping-provider integration
-- Image hosting and media management
+- Shipping-provider integration
+- Reliable image hosting and media management
 
 ## Author
 
