@@ -2067,14 +2067,16 @@
       text-shadow: none !important;
     }
 
-    /* Realistic soft black drop shadow on AirPods Max cutouts */
-    .layered-img,
-    img.cutout {
+    /* Realistic soft drop shadow on hero AirPods Max cutout only (clean studio cards) */
+    .layered-img {
       filter: drop-shadow(0 22px 26px rgba(0, 0, 0, 0.24)) drop-shadow(0 6px 10px rgba(0, 0, 0, 0.14)) !important;
     }
-    [data-theme="night"] .layered-img,
-    [data-theme="night"] img.cutout {
+    [data-theme="night"] .layered-img {
       filter: drop-shadow(0 28px 34px rgba(0, 0, 0, 0.82)) drop-shadow(0 10px 14px rgba(0, 0, 0, 0.65)) !important;
+    }
+    .product-img-wrap img.cutout,
+    .detail-stage img.cutout {
+      filter: none !important;
     }
   
     /* === UNIVERSAL MULTI-DEVICE & VERSATILE ASPECT-RATIO SUPPORT === */
