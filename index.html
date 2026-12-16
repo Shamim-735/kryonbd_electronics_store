@@ -585,7 +585,7 @@
     .filter-pill.active { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
 
     /* Section Header */
-    .section { margin-top: 64px; }
+    .section { margin-top: 48px; }
     .section-head {
       display: flex;
       align-items: flex-end;
@@ -2524,6 +2524,9 @@
     .detail-swatch-btn:hover {
       transform: scale(1.1);
     }
+    .detail-grid > div {
+      overflow: visible !important;
+    }
     .detail-swatch-btn.active {
       box-shadow: 0 0 0 2px var(--card), 0 0 0 4px var(--accent);
     }
@@ -3143,102 +3146,90 @@
     }
 
   
-    /* === ANIMATED ORIGIN-ANCHORED SEARCH TOGGLE === */
+    /* === 120FPS PURE-GPU ORIGIN-ANCHORED SEARCH TOGGLE === */
     .orbit-search-btn,
     #mnav-search {
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.24s ease, box-shadow 0.28s ease, color 0.24s ease;
+      transition: transform 0.24s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.22s ease, color 0.22s ease;
+      will-change: transform;
     }
     .orbit-search-btn svg,
     #mnav-search svg {
-      transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: transform 0.26s cubic-bezier(0.19, 1, 0.22, 1);
     }
     .orbit-search-btn:hover svg {
-      transform: scale(1.12) rotate(-8deg);
+      transform: scale(1.1);
     }
     .orbit-search-btn.is-search-active,
     #mnav-search.is-search-active {
       background: var(--accent) !important;
       color: #ffffff !important;
-      box-shadow: 0 6px 20px rgba(124, 58, 237, 0.42);
-      transform: scale(1.06);
+      box-shadow: 0 4px 16px rgba(124, 58, 237, 0.36);
+      transform: scale(1.04);
     }
     .orbit-search-btn.is-search-active svg,
     #mnav-search.is-search-active svg {
       stroke: #ffffff !important;
-      transform: rotate(90deg) scale(1.08);
-    }
-    @keyframes searchBtnPop {
-      0% { transform: scale(1); }
-      35% { transform: scale(0.84); }
-      72% { transform: scale(1.12); }
-      100% { transform: scale(1.06); }
-    }
-    .search-btn-pop {
-      animation: searchBtnPop 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: scale(0.94);
     }
 
-    #search-modal {
-      transition: opacity 0.28s ease;
-    }
     #search-modal .backdrop {
       opacity: 0;
-      backdrop-filter: blur(0px);
-      -webkit-backdrop-filter: blur(0px);
-      transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1), backdrop-filter 0.32s ease, -webkit-backdrop-filter 0.32s ease;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      transition: opacity 0.26s cubic-bezier(0.19, 1, 0.22, 1);
+      will-change: opacity;
     }
     #search-modal.is-open .backdrop {
       opacity: 1;
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
     }
     #search-modal .search-modal-panel {
       --search-dx: 0px;
-      --search-dy: -160px;
-      transform: translate3d(var(--search-dx), var(--search-dy), 0) scale(0.14);
+      --search-dy: -120px;
+      transform: translate3d(var(--search-dx), var(--search-dy), 0) scale(0.68);
       opacity: 0;
-      border-radius: 999px;
-      filter: blur(10px);
-      will-change: transform, opacity, border-radius, filter;
+      border-radius: 26px;
+      will-change: transform, opacity;
       transition:
-        transform 0.42s cubic-bezier(0.18, 1.06, 0.32, 1),
-        opacity 0.26s ease,
-        border-radius 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-        filter 0.32s ease;
+        transform 0.36s cubic-bezier(0.19, 1, 0.22, 1),
+        opacity 0.24s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    @media (max-width: 768px) {
+      #search-modal .search-modal-panel {
+        transform: translate3d(0, 44px, 0) scale(0.94);
+        transition:
+          transform 0.32s cubic-bezier(0.19, 1, 0.22, 1),
+          opacity 0.22s ease;
+      }
     }
     #search-modal.is-open .search-modal-panel {
       transform: translate3d(0, 0, 0) scale(1);
       opacity: 1;
-      border-radius: 26px;
-      filter: blur(0px);
     }
     #search-modal.is-closing .search-modal-panel {
       transition:
-        transform 0.26s cubic-bezier(0.4, 0, 0.2, 1),
-        opacity 0.22s ease,
-        border-radius 0.24s ease,
-        filter 0.22s ease;
+        transform 0.22s cubic-bezier(0.4, 0, 1, 1),
+        opacity 0.18s ease;
     }
     @keyframes searchItemReveal {
       from {
         opacity: 0;
-        transform: translateY(10px) scale(0.97);
+        transform: translate3d(0, 8px, 0);
       }
       to {
         opacity: 1;
-        transform: translateY(0) scale(1);
+        transform: translate3d(0, 0, 0);
       }
     }
     .search-result-item {
-      animation: searchItemReveal 0.32s cubic-bezier(0.22, 1, 0.36, 1) both;
-      animation-delay: calc(var(--sr-i, 0) * 26ms + 50ms);
-      transition: transform 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
+      animation: searchItemReveal 0.26s cubic-bezier(0.19, 1, 0.22, 1) both;
+      animation-delay: calc(var(--sr-i, 0) * 18ms + 30ms);
+      transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
     }
     .search-result-item:hover {
       transform: translateY(-1px);
       border-color: var(--accent) !important;
     }
 
-  
     /* === BALANCED FROSTED GLASS FOR SEARCH & COMPARE MODALS === */
     .search-modal-panel,
     .modal-panel {
@@ -3388,9 +3379,9 @@
       transform: translate3d(18px, var(--rv-y, 26px), 0) scale(0.96);
     }
     .section-head.scroll-reveal {
-      opacity: 0;
-      clip-path: inset(0 0 100% 0);
-      transform: translate3d(0, var(--rv-y, 26px), 0);
+      opacity: 1;
+      clip-path: none;
+      transform: none;
       transition:
         opacity 0.72s cubic-bezier(0.19, 1, 0.22, 1),
         clip-path 0.88s cubic-bezier(0.19, 1, 0.22, 1),
@@ -3561,12 +3552,100 @@
         min-height: calc(100dvh - 138px) !important;
       }
       .hero-fullscreen-stage > .spec-bento-row {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 10px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card {
+        min-height: 92px !important;
+        padding: 12px 14px !important;
+        border-radius: 16px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card .font-mono-tech {
+        font-size: 18px !important;
       }
     }
-    @media (max-width: 480px) {
+    @media (max-width: 768px) {
+      .hero-fullscreen-section {
+        min-height: auto !important;
+        padding-top: 8px !important;
+        padding-bottom: 4px !important;
+      }
+      .hero-fullscreen-stage {
+        padding: 12px 14px 6px !important;
+      }
+      .section {
+        margin-top: 18px !important;
+      }
+      .section-head {
+        margin-bottom: 16px !important;
+      }
+      .cat-grid {
+        gap: 12px !important;
+      }
+      .cat-card {
+        padding: 16px 12px !important;
+        border-radius: 18px !important;
+      }
       .hero-fullscreen-stage > .spec-bento-row {
-        grid-template-columns: 1fr !important;
+        display: grid !important;
+        grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+        gap: 6px !important;
+        overflow: visible !important;
+        margin: 26px 0 0 !important;
+        padding: 0 !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card {
+        width: 100% !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        min-height: 62px !important;
+        padding: 7px 6px !important;
+        border-radius: 12px !important;
+        justify-content: center !important;
+        gap: 2px !important;
+        text-align: left !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card > span {
+        font-size: 7.5px !important;
+        letter-spacing: 0.04em !important;
+        line-height: 1.15 !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card .font-mono-tech {
+        font-size: 12px !important;
+        line-height: 1.15 !important;
+        margin-top: 2px !important;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card > div > div:last-child {
+        font-size: 8.5px !important;
+        line-height: 1.2 !important;
+        margin-top: 1px !important;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+    }
+    @media (max-width: 380px) {
+      .hero-fullscreen-stage > .spec-bento-row {
+        gap: 5px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card {
+        padding: 6px 5px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card > span {
+        font-size: 7px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card .font-mono-tech {
+        font-size: 11px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card > div > div:last-child {
+        font-size: 8px !important;
       }
     }
 
@@ -3652,6 +3731,66 @@
     }
     @media (hover: none) {
       .card-hover-specs { display: none; }
+    }
+
+  
+    /* === SLEEK ADAPTIVE SCROLLBARS FOR FLYOUTS, DRAWERS & MODALS === */
+    [data-theme="night"] {
+      color-scheme: dark;
+    }
+    [data-theme="day"] {
+      color-scheme: light;
+    }
+    #flyout-list,
+    #cart-items-list,
+    #modal-search-results,
+    .compare-modal-body,
+    .admin-table-wrap {
+      scrollbar-width: thin;
+      scrollbar-color: rgba(100, 116, 139, 0.34) transparent;
+    }
+    [data-theme="night"] #flyout-list,
+    [data-theme="night"] #cart-items-list,
+    [data-theme="night"] #modal-search-results,
+    [data-theme="night"] .compare-modal-body,
+    [data-theme="night"] .admin-table-wrap {
+      scrollbar-color: rgba(167, 139, 250, 0.32) transparent;
+    }
+    #flyout-list::-webkit-scrollbar,
+    #cart-items-list::-webkit-scrollbar,
+    #modal-search-results::-webkit-scrollbar,
+    .compare-modal-body::-webkit-scrollbar,
+    .admin-table-wrap::-webkit-scrollbar {
+      width: 5px;
+      height: 5px;
+    }
+    #flyout-list::-webkit-scrollbar-track,
+    #cart-items-list::-webkit-scrollbar-track,
+    #modal-search-results::-webkit-scrollbar-track,
+    .compare-modal-body::-webkit-scrollbar-track,
+    .admin-table-wrap::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    #flyout-list::-webkit-scrollbar-thumb,
+    #cart-items-list::-webkit-scrollbar-thumb,
+    #modal-search-results::-webkit-scrollbar-thumb,
+    .compare-modal-body::-webkit-scrollbar-thumb,
+    .admin-table-wrap::-webkit-scrollbar-thumb {
+      background: rgba(100, 116, 139, 0.32);
+      border-radius: 999px;
+    }
+    [data-theme="night"] #flyout-list::-webkit-scrollbar-thumb,
+    [data-theme="night"] #cart-items-list::-webkit-scrollbar-thumb,
+    [data-theme="night"] #modal-search-results::-webkit-scrollbar-thumb,
+    [data-theme="night"] .compare-modal-body::-webkit-scrollbar-thumb,
+    [data-theme="night"] .admin-table-wrap::-webkit-scrollbar-thumb {
+      background: rgba(167, 139, 250, 0.30);
+    }
+    #flyout-list::-webkit-scrollbar-thumb:hover,
+    #cart-items-list::-webkit-scrollbar-thumb:hover,
+    [data-theme="night"] #flyout-list::-webkit-scrollbar-thumb:hover,
+    [data-theme="night"] #cart-items-list::-webkit-scrollbar-thumb:hover {
+      background: rgba(167, 139, 250, 0.55);
     }
 
   </style>
@@ -4267,9 +4406,9 @@
       search: "",
       sort: "featured",
       maxPrice: 250000,
-      cart: [{ id: "apple-airpods-max", qty: 1, finish: "Starlight", storage: "USB-C Standard" }],
-      wishlist: ["apple-iphone-16-pro"],
-      compareIds: ["apple-iphone-16-pro", "samsung-s25-ultra"],
+      cart: [],
+      wishlist: [],
+      compareIds: [],
       promo: null,
       checkoutStep: 1,
       paymentMethod: "Cash on Delivery",
@@ -4282,10 +4421,7 @@
       adminTab: "orders",
       adminSearch: "",
       adminShowAddForm: false,
-      orders: [
-        { id: "KRY-2026-8412", date: "Dec 12, 2026", status: "Shipped", total: 129900, items: "Apple iPhone 16 Pro (128GB)" },
-        { id: "KRY-2026-7904", date: "Nov 28, 2026", status: "Delivered", total: 65900, items: "Apple AirPods Max (USB-C)" }
-      ]
+      orders: []
     };
 
     // --- SILENT LOCAL-TIME INIT + 1-CLICK DAY/NIGHT TOGGLE ---
@@ -5565,7 +5701,7 @@
             <p style="font-size:14.5px;line-height:1.65;color:var(--muted);">${escapeHtml(p.description)}</p>
             <div>
               <div style="font-size:12.5px;font-weight:700;margin-bottom:10px;">Finish &mdash; <span id="detail-finish-heading" style="font-weight:400;color:var(--muted);">${escapeHtml(fin.name)}</span></div>
-              <div style="display:flex;gap:10px;flex-wrap:wrap;">${p.finishes.map((f, idx) => `<button onclick="selectDetailFinish(${idx})" class="detail-swatch-btn ${idx===state.detailFinishIdx?'active':''}" style="background:${escapeHtml(f.hex)};border:2px solid ${idx===state.detailFinishIdx?'var(--accent)':'rgba(0,0,0,0.16)'};" title="${escapeHtml(f.name)}" aria-label="${escapeHtml(f.name)}"></button>`).join("")}</div>
+              <div style="display:flex;gap:12px;flex-wrap:wrap;padding:5px;">${p.finishes.map((f, idx) => `<button onclick="selectDetailFinish(${idx})" class="detail-swatch-btn ${idx===state.detailFinishIdx?'active':''}" style="background:${escapeHtml(f.hex)};border:2px solid ${idx===state.detailFinishIdx?'var(--accent)':'rgba(0,0,0,0.16)'};" title="${escapeHtml(f.name)}" aria-label="${escapeHtml(f.name)}"></button>`).join("")}</div>
             </div>
             <div>
               <div style="font-size:12.5px;font-weight:700;margin-bottom:10px;">Configuration</div>
@@ -5699,10 +5835,10 @@
         <h1 class="section-title" style="margin-bottom:24px;">Orders &amp; Saved Devices</h1>
         <div style="background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:12px;margin-bottom:36px;">
           <h2 style="font-size:15px;font-weight:700;">Recent Orders</h2>
-          ${state.orders.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);">
+          ${state.orders.length ? state.orders.map(o => `<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:16px;border-radius:16px;background:var(--card);border:1px solid var(--border);">
             <div><div style="font-size:13px;font-weight:700;">${escapeHtml(o.id)} <span style="font-weight:400;color:var(--muted);">&middot; ${escapeHtml(o.date)}</span></div><div style="font-size:12px;color:var(--muted);margin-top:2px;">${escapeHtml(o.items)}</div></div>
             <div style="display:flex;align-items:center;gap:12px;"><span class="pill-badge">${escapeHtml(o.status)}</span><strong class="font-mono-tech">BDT ${Number(o.total).toLocaleString()}</strong></div>
-          </div>`).join("")}
+          </div>`).join("") : `<p style="color:var(--muted);font-size:13px;">No orders placed yet.</p>`}
         </div>
         <h2 style="font-size:16px;font-weight:700;margin-bottom:16px;">Wishlist (${wishProducts.length})</h2>
         <div class="product-grid">${wishProducts.length ? wishProducts.map(p => renderProductCard(p)).join("") : `<p style="color:var(--muted);font-size:13px;">No saved items yet.</p>`}</div>
@@ -6513,7 +6649,7 @@
       const root = document.getElementById("app-root");
       if (!root) return;
       const targets = root.querySelectorAll(
-        ".section-head, .cat-card, .product-card, .bd-review-card, .trust-strip, .detail-grid > div, .checkout-grid > div"
+        ".cat-card, .product-card, .bd-review-card, .trust-strip, .detail-grid > div, .checkout-grid > div"
       );
       if (!targets.length) return;
 
@@ -6557,7 +6693,7 @@
             }
           }
         }
-      }, { threshold: 0.03, rootMargin: "20px 0px -12px 0px" });
+      }, { threshold: 0.01, rootMargin: "120px 0px 80px 0px" });
 
       toObserve.forEach(el => _scrollFlowObserver.observe(el));
     }
