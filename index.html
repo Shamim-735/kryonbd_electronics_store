@@ -5728,7 +5728,7 @@
     }
 
     function updateCheckoutField(field, value) {
-      if (["name", "email", "address"].includes(field)) {
+      if (["name", "phone", "email", "address"].includes(field)) {
         state.checkoutForm[field] = String(value || "").slice(0, 160);
         if (state.checkoutError) {
           state.checkoutError = "";
@@ -5785,17 +5785,18 @@
         navigate("shop");
         return;
       }
-      const name = (state.checkoutForm.name || "").trim();
-      const phone = (state.checkoutForm.phone || "").replace(/[^\d+]/g, "");
-      const email = (state.checkoutForm.email || "").trim();
-      const address = (state.checkoutForm.address || "").trim();
+      const name = (state.checkoutForm.name || document.getElementById("checkout-name")?.value || "").trim();
+      const phone = (state.checkoutForm.phone || document.getElementById("checkout-phone")?.value || "").replace(/[^\d+]/g, "");
+      const email = (state.checkoutForm.email || document.getElementById("checkout-email")?.value || "").trim();
+      const address = (state.checkoutForm.address || document.getElementById("checkout-address")?.value || "").trim();
+      state.checkoutForm = { name, phone: state.checkoutForm.phone || phone, email, address };
       if (name.length < 2) {
         state.checkoutError = "Please enter your full name.";
         render();
         return;
       }
-      if (phone.length < 10) {
-        state.checkoutError = "Please enter a valid Bangladesh mobile number.";
+      if (!/^(?:\+?880|0)1[3-9]\d{8}$/.test(phone)) {
+        state.checkoutError = "Please enter a valid Bangladesh mobile number (e.g., 017XXXXXXXX).";
         render();
         return;
       }
