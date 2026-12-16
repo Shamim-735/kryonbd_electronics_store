@@ -5753,7 +5753,7 @@
           <div style="background:var(--surface);border:1px solid var(--border);border-radius:26px;padding:24px;display:flex;flex-direction:column;gap:14px;">
             <h3 style="font-size:15px;font-weight:700;">Shipping Details</h3>
             <input id="checkout-name" type="text" maxlength="80" autocomplete="name" placeholder="Full name (e.g., Mahmudul Hasan)" value="${escapeHtml(state.checkoutForm.name)}" oninput="updateCheckoutField('name', this.value)" style="padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;" />
-            <input id="checkout-phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Mobile number (e.g., 017XX-XXXXXX)" value="${escapeHtml(state.checkoutForm.phone || '')}" oninput="updateCheckoutField('phone', this.value)" style="padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;" />
+            <input id="checkout-phone" type="tel" maxlength="20" autocomplete="tel" placeholder="Mobile number (e.g., 017XX-XXXXXX)" value="${escapeHtml(state.checkoutForm.phone || '')}" oninput="updateCheckoutField('phone', this.value)" onchange="updateCheckoutField('phone', this.value)" style="padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;" />
             <input id="checkout-email" type="email" maxlength="120" autocomplete="email" placeholder="Email address" value="${escapeHtml(state.checkoutForm.email)}" oninput="updateCheckoutField('email', this.value)" style="padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;" />
             <input id="checkout-address" type="text" maxlength="160" autocomplete="street-address" placeholder="Delivery address (House, Road, Area, City)" value="${escapeHtml(state.checkoutForm.address)}" oninput="updateCheckoutField('address', this.value)" style="padding:10px 14px;border-radius:12px;background:var(--card);border:1px solid var(--border);font-size:13px;" />
             <h3 style="font-size:15px;font-weight:700;margin-top:6px;">Delivery Zone</h3>
@@ -5786,7 +5786,8 @@
         return;
       }
       const name = (state.checkoutForm.name || document.getElementById("checkout-name")?.value || "").trim();
-      const phone = (state.checkoutForm.phone || document.getElementById("checkout-phone")?.value || "").replace(/[^\d+]/g, "");
+      const rawPhoneInput = (document.getElementById("checkout-phone")?.value || state.checkoutForm.phone || "").replace(/[০-৯]/g, d => String("০১২৩৪৫৬৭৮৯".indexOf(d)));
+      const phone = rawPhoneInput.replace(/[^\d+]/g, "");
       const email = (state.checkoutForm.email || document.getElementById("checkout-email")?.value || "").trim();
       const address = (state.checkoutForm.address || document.getElementById("checkout-address")?.value || "").trim();
       state.checkoutForm = { name, phone: state.checkoutForm.phone || phone, email, address };
