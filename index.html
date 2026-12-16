@@ -962,10 +962,16 @@
     /* === TRUE TRANSPARENT LIQUID GLASS SYSTEM (WarrantyVault Style) === */
     body {
       position: relative;
-      background-attachment: fixed;
-    }
-    [data-theme="day"] body, body {
       background-color: #F4F2FA;
+    }
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      transform: translateZ(0);
+      will-change: transform;
       background-image:
         radial-gradient(620px circle at 12% 14%, rgba(167, 139, 250, 0.22), transparent 62%),
         radial-gradient(560px circle at 88% 22%, rgba(251, 207, 232, 0.22), transparent 60%),
@@ -974,6 +980,8 @@
     }
     [data-theme="night"] body {
       background-color: #050507;
+    }
+    [data-theme="night"] body::before {
       background-image:
         radial-gradient(580px circle at 16% 18%, rgba(255, 255, 255, 0.035), transparent 60%),
         radial-gradient(520px circle at 84% 26%, rgba(139, 92, 246, 0.065), transparent 58%),
@@ -3292,6 +3300,342 @@
       animation: pricePop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+  
+    /* === 120FPS SCROLL PERFORMANCE OPTIMIZATION === */
+    .editorial-box,
+    .hero-card,
+    .offer-banner,
+    .spec-bento-card,
+    .cat-card,
+    .bento-card,
+    .product-card,
+    .trust-strip,
+    .spec-tile,
+    .cd-box,
+    .price-bubble,
+    .site-footer,
+    .btn-primary,
+    .btn-subtle,
+    .filter-pill,
+    .icon-btn,
+    .cart-pill-btn,
+    .time-theme-btn,
+    .mini-action,
+    .search-input,
+    select,
+    .mode-seg {
+      backdrop-filter: none !important;
+      -webkit-backdrop-filter: none !important;
+    }
+    .product-card,
+    .cat-card,
+    .spec-bento-card,
+    .trust-strip,
+    .bd-review-card {
+      background: rgba(255, 255, 255, 0.84) !important;
+      contain: layout style paint;
+    }
+    [data-theme="night"] .product-card,
+    [data-theme="night"] .cat-card,
+    [data-theme="night"] .spec-bento-card,
+    [data-theme="night"] .trust-strip,
+    [data-theme="night"] .bd-review-card {
+      background: rgba(20, 20, 30, 0.86) !important;
+    }
+    .site-footer {
+      background: rgba(255, 255, 255, 0.88) !important;
+    }
+    [data-theme="night"] .site-footer {
+      background: rgba(12, 12, 18, 0.92) !important;
+    }
+    .orbit-brand-pill,
+    .orbit-nav-pill,
+    .orbit-right-cluster,
+    .side-dock,
+    .mobile-bottom-dock {
+      backdrop-filter: blur(16px) saturate(165%) !important;
+      -webkit-backdrop-filter: blur(16px) saturate(165%) !important;
+      transform: translateZ(0);
+    }
+    .mobile-bottom-dock {
+      transform: translate3d(-50%, 0, 0);
+    }
+    .side-dock {
+      transform: translate3d(0, -50%, 0);
+    }
+
+  
+    /* === LUSION-INSPIRED EXPO-OUT EDITORIAL SCROLL CHOREOGRAPHY === */
+    .scroll-reveal {
+      opacity: 0;
+      transform: translate3d(0, var(--rv-y, 34px), 0) scale(0.955);
+      transition:
+        opacity 0.82s cubic-bezier(0.19, 1, 0.22, 1) var(--rv-delay, 0ms),
+        transform 0.94s cubic-bezier(0.19, 1, 0.22, 1) var(--rv-delay, 0ms);
+    }
+    .product-card.scroll-reveal {
+      transform: perspective(1200px) translate3d(0, var(--rv-y, 38px), 0) rotateX(var(--rv-rx, 3.5deg)) scale(0.948);
+      transform-origin: 50% 70%;
+    }
+    .product-card.scroll-reveal .studio-frame img {
+      transform: scale(1.075);
+      transition: transform 1.05s cubic-bezier(0.19, 1, 0.22, 1) var(--rv-delay, 0ms);
+    }
+    .product-card.scroll-reveal.is-revealed .studio-frame img {
+      transform: scale(1);
+    }
+    .bd-review-card.scroll-reveal {
+      transform: translate3d(18px, var(--rv-y, 26px), 0) scale(0.96);
+    }
+    .section-head.scroll-reveal {
+      opacity: 0;
+      clip-path: inset(0 0 100% 0);
+      transform: translate3d(0, var(--rv-y, 26px), 0);
+      transition:
+        opacity 0.72s cubic-bezier(0.19, 1, 0.22, 1),
+        clip-path 0.88s cubic-bezier(0.19, 1, 0.22, 1),
+        transform 0.88s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .scroll-reveal.is-revealed,
+    .product-card.scroll-reveal.is-revealed,
+    .bd-review-card.scroll-reveal.is-revealed,
+    .section-head.scroll-reveal.is-revealed {
+      opacity: 1;
+      clip-path: inset(0 0 0% 0);
+      transform: perspective(1200px) translate3d(0, 0, 0) rotateX(0deg) scale(1);
+    }
+    .product-grid,
+    .cat-grid {
+      transform: skewY(var(--lusion-skew, 0deg));
+      transform-origin: 50% 50%;
+      will-change: transform;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .scroll-reveal {
+        opacity: 1 !important;
+        transform: none !important;
+        transition: none !important;
+      }
+    }
+
+  
+    /* === LUSION-STYLE FLOATING VERTICAL CAPSULE SCROLLBAR === */
+    html, body {
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+    html::-webkit-scrollbar,
+    body::-webkit-scrollbar {
+      display: none;
+      width: 0;
+      height: 0;
+    }
+    .lusion-scrollbar {
+      position: fixed;
+      right: 14px;
+      top: 50%;
+      transform: translate3d(0, -50%, 0);
+      z-index: 88;
+      width: 14px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      user-select: none;
+      -webkit-user-select: none;
+      transition: opacity 0.25s ease;
+    }
+    .lusion-scrollbar-track {
+      position: relative;
+      width: 4px;
+      height: 100%;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.14);
+      overflow: hidden;
+      transition: width 0.2s cubic-bezier(0.19, 1, 0.22, 1), background-color 0.2s ease;
+    }
+    .lusion-scrollbar:hover .lusion-scrollbar-track,
+    .lusion-scrollbar.is-dragging .lusion-scrollbar-track {
+      width: 6px;
+      background: rgba(15, 23, 42, 0.20);
+    }
+    .lusion-scrollbar-thumb {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 26px;
+      border-radius: 999px;
+      background: #0B0B12;
+      will-change: transform;
+      transform: translate3d(0, 0, 0);
+      transition: background-color 0.2s ease;
+    }
+    [data-theme="night"] .lusion-scrollbar-track {
+      background: rgba(255, 255, 255, 0.16);
+    }
+    [data-theme="night"] .lusion-scrollbar:hover .lusion-scrollbar-track,
+    [data-theme="night"] .lusion-scrollbar.is-dragging .lusion-scrollbar-track {
+      background: rgba(255, 255, 255, 0.24);
+    }
+    [data-theme="night"] .lusion-scrollbar-thumb {
+      background: #FFFFFF;
+    }
+    @media (max-width: 768px) {
+      .lusion-scrollbar {
+        display: none;
+      }
+    }
+
+  
+    /* === DYNAMIC FULL-VIEWPORT HERO ACROSS ALL DEVICE ASPECT RATIOS === */
+    .hero-fullscreen-section {
+      min-height: calc(100vh - 72px) !important;
+      min-height: calc(100dvh - 72px) !important;
+      width: 100% !important;
+      display: flex !important;
+      flex-direction: column !important;
+      justify-content: space-between !important;
+      padding: 0 !important;
+    }
+    @media (min-width: 900px) {
+      .hero-fullscreen-section {
+        width: calc(100% + 74px) !important;
+        margin-left: -74px !important;
+        padding-left: 74px !important;
+      }
+    }
+    .hero-fullscreen-stage {
+      width: 100% !important;
+      flex: 1 1 auto !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: space-between !important;
+      padding: clamp(12px, 2.2dvh, 30px) clamp(16px, 2.8vw, 44px) clamp(16px, 2.6dvh, 32px) !important;
+    }
+    .hero-fullscreen-stage .layered-stage {
+      width: 100% !important;
+      min-height: clamp(220px, 36dvh, 430px) !important;
+      flex: 1 1 auto !important;
+      display: flex !important;
+      align-items: center !important;
+      justify-content: center !important;
+      margin: clamp(4px, 1dvh, 14px) 0 !important;
+    }
+    .hero-fullscreen-stage .layered-img {
+      height: clamp(205px, 34dvh, 405px) !important;
+    }
+    .hero-fullscreen-stage > .spec-bento-row {
+      width: 100% !important;
+      max-width: min(1760px, 100%) !important;
+      align-self: stretch !important;
+      display: grid !important;
+      grid-template-columns: repeat(4, minmax(0, 1fr)) !important;
+      gap: clamp(10px, 1.25vw, 18px) !important;
+      margin: clamp(16px, 2.8dvh, 36px) auto 0 !important;
+    }
+    .hero-fullscreen-stage > .spec-bento-row .spec-bento-card {
+      width: 100% !important;
+      min-height: clamp(108px, 14dvh, 152px) !important;
+      padding: clamp(16px, 1.6vw, 24px) !important;
+    }
+    @media (min-width: 900px) and (max-height: 780px) {
+      .hero-fullscreen-stage .layered-stage {
+        min-height: 205px !important;
+      }
+      .hero-fullscreen-stage .layered-img {
+        height: 196px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row {
+        margin-top: 14px !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row .spec-bento-card {
+        min-height: 96px !important;
+        padding: 14px 18px !important;
+      }
+    }
+    @media (max-width: 899px) {
+      .hero-fullscreen-section {
+        min-height: calc(100dvh - 138px) !important;
+      }
+      .hero-fullscreen-stage > .spec-bento-row {
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+      }
+    }
+    @media (max-width: 480px) {
+      .hero-fullscreen-stage > .spec-bento-row {
+        grid-template-columns: 1fr !important;
+      }
+    }
+
+    /* === PRODUCT CARD HOVER ZOOM + QUICK SPECS OVERLAY === */
+    .product-card {
+      transition: transform 0.36s cubic-bezier(0.19, 1, 0.22, 1), box-shadow 0.36s cubic-bezier(0.19, 1, 0.22, 1), border-color 0.25s ease !important;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 42px rgba(15, 23, 42, 0.10) !important;
+      border-color: rgba(124, 58, 237, 0.28) !important;
+    }
+    [data-theme="night"] .product-card:hover {
+      box-shadow: 0 20px 46px rgba(0, 0, 0, 0.45) !important;
+      border-color: rgba(167, 139, 250, 0.34) !important;
+    }
+    .product-card .studio-frame {
+      overflow: hidden !important;
+    }
+    .product-card .studio-frame .finish-fade-wrap img {
+      transition: transform 0.52s cubic-bezier(0.19, 1, 0.22, 1) !important;
+      will-change: transform;
+    }
+    .product-card:hover .studio-frame .finish-fade-wrap img {
+      transform: scale(1.09) !important;
+    }
+    .card-hover-specs {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
+      z-index: 4;
+      padding: 8px 10px;
+      border-radius: 12px;
+      background: rgba(11, 11, 18, 0.78);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      color: #FFFFFF;
+      font-size: 10.5px;
+      line-height: 1.35;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      opacity: 0;
+      transform: translate3d(0, 10px, 0);
+      pointer-events: none;
+      transition: opacity 0.28s cubic-bezier(0.19, 1, 0.22, 1), transform 0.34s cubic-bezier(0.19, 1, 0.22, 1);
+    }
+    .product-card:hover .card-hover-specs {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+    .card-hover-spec-line {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+    .card-hover-spec-sub {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 9.8px;
+      color: rgba(255, 255, 255, 0.80);
+    }
+    @media (hover: none) {
+      .card-hover-specs { display: none; }
+    }
+
   </style>
 </head>
 <body>
@@ -3312,7 +3656,6 @@
         <button onclick="state.category='All';navigate('shop')" id="nav-shop" class="orbit-nav-item">Shop</button>
         <button onclick="filterAndGo('Smartphones')" id="nav-phones" class="orbit-nav-item">Phones</button>
         <button onclick="filterAndGo('Audio')" id="nav-audio" class="orbit-nav-item">Audio</button>
-        <button onclick="openCompareModal()" id="nav-compare" class="orbit-nav-item">Compare</button>
         <button onclick="openSearchModal(this)" class="orbit-search-btn" title="Search Devices" aria-label="Search">
           <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
         </button>
@@ -3354,12 +3697,19 @@
       <span id="dock-compare-badge" class="dock-badge">2</span>
       <span class="dock-tip">Compare</span>
     </button>
-    <button onclick="closeQuickFlyout();toggleCart(true)" id="dock-bag" class="dock-btn" aria-label="Bag">
-      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
-      <span id="dock-cart-badge" class="dock-badge">1</span>
-      <span class="dock-tip">Bag</span>
+    <button onclick="window.scrollTo({top:0,behavior:'smooth'})" id="dock-top" class="dock-btn" aria-label="Back to Top" style="opacity:0.45;transition:opacity 0.22s ease, transform 0.22s ease;">
+      <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polyline points="18 15 12 9 6 15"/></svg>
+      <span class="dock-tip">Back to Top</span>
     </button>
   </aside>
+
+  <!-- Lusion-Style Floating Capsule Scrollbar -->
+  <div id="lusion-scrollbar" class="lusion-scrollbar" aria-hidden="true">
+    <div id="lusion-scrollbar-track" class="lusion-scrollbar-track">
+      <div id="lusion-scrollbar-thumb" class="lusion-scrollbar-thumb"></div>
+    </div>
+  </div>
+
 
   <!-- Liquid Glass Interactive Quick-Shop Flyout Panel -->
   <div id="quick-flyout" class="quick-flyout hidden" aria-label="Quick Category Browser">
@@ -4438,7 +4788,6 @@
       };
       const totalCart = state.cart.reduce((s, i) => s + i.qty, 0);
       setAndPop(document.getElementById("cart-count"), totalCart);
-      setAndPop(document.getElementById("dock-cart-badge"), totalCart);
       setAndPop(document.getElementById("mnav-bag-badge"), totalCart);
       setAndPop(document.getElementById("wishlist-count"), state.wishlist.length);
       setAndPop(document.getElementById("dock-compare-badge"), state.compareIds.length);
@@ -4791,8 +5140,12 @@
           <span class="card-badge">${escapeHtml(p.badge)}</span>
           <button class="wish-btn" onclick="event.stopPropagation();toggleWishlist('${escapeHtml(p.id)}')" title="Wishlist" aria-label="Toggle wishlist">${isWish ? ICONS.heartFill : ICONS.heart}</button>
           <div class="finish-fade-wrap">
-            <img data-card-img="${escapeHtml(p.id)}" src="${getProductFinishImage(p, selIdx)}" alt="${escapeHtml(p.name)}" class="finish-img-base ${p.isCutout ? 'cutout' : ''}" />
-            <img data-card-img-next="${escapeHtml(p.id)}" src="${getProductFinishImage(p, selIdx)}" alt="" aria-hidden="true" class="finish-img-next ${p.isCutout ? 'cutout' : ''}" />
+            <img data-card-img="${escapeHtml(p.id)}" src="${getProductFinishImage(p, selIdx)}" alt="${escapeHtml(p.name)}" loading="lazy" decoding="async" class="finish-img-base ${p.isCutout ? 'cutout' : ''}" />
+            <img data-card-img-next="${escapeHtml(p.id)}" src="${getProductFinishImage(p, selIdx)}" alt="" aria-hidden="true" loading="lazy" decoding="async" class="finish-img-next ${p.isCutout ? 'cutout' : ''}" />
+          </div>
+          <div class="card-hover-specs" aria-hidden="true">
+            <div class="card-hover-spec-line">${escapeHtml((p.specs && p.specs.chip) || p.brand)} &middot; ${escapeHtml((p.specs && p.specs.display) || p.category)}</div>
+            <div class="card-hover-spec-sub"><span>${escapeHtml((p.specs && p.specs.battery) || "Official Warranty")}</span><span style="color:#C4B5FD;font-weight:700;">${p.stock} in stock &rarr;</span></div>
           </div>
         </div>
         <div style="padding-top:14px;">
@@ -5825,6 +6178,8 @@
       applyTheme(state.activePhase || getInitialThemeByLocalTime(), false);
       if (window.syncAdaptiveNavbarInk) window.syncAdaptiveNavbarInk();
       if (state.route === "home") { bindHeroParallax(); requestAnimationFrame(renderBdReviewDots); }
+      if (typeof initScrollFlowReveal === "function") requestAnimationFrame(initScrollFlowReveal);
+      if (window.syncLusionScrollbar) requestAnimationFrame(window.syncLusionScrollbar);
       if (animateFlow) {
         root.classList.remove("view-flow-enter");
         void root.offsetWidth;
@@ -5931,9 +6286,10 @@
     tickCountdown();
   
 
-    /* === ADAPTIVE LIQUID GLASS NAVBAR INK (AUTO BLACK OVER WHITE/LIGHT ELEMENTS) === */
+    /* === ADAPTIVE LIQUID GLASS NAVBAR INK (HIGH-FPS THROTTLED) === */
     (function initAdaptiveLiquidGlassInk() {
-      let rafId = null;
+      let lastRun = 0;
+      let timerId = null;
       let settleTimer = null;
 
       function parseRgbaLuminance(bg) {
@@ -5966,67 +6322,57 @@
           ) {
             return true;
           }
-          const cs = getComputedStyle(el);
-          const lum = parseRgbaLuminance(cs.backgroundColor);
-          if (lum !== null) {
-            return lum >= 148;
-          }
-        }
-        return false;
-      }
-
-      function checkElementOverLight(el) {
-        const rect = el.getBoundingClientRect();
-        if (rect.width === 0 || rect.height === 0) return false;
-        const cx = rect.left + rect.width * 0.5;
-        const cy = rect.top + rect.height * 0.5;
-        const pts = [
-          [cx, cy],
-          [rect.left + rect.width * 0.22, cy],
-          [rect.left + rect.width * 0.78, cy],
-          [cx, rect.top + rect.height * 0.22],
-          [cx, rect.top + rect.height * 0.78]
-        ];
-        for (let i = 0; i < pts.length; i++) {
-          if (isLightSurfaceAtPoint(pts[i][0], pts[i][1])) return true;
+          const lum = parseRgbaLuminance(getComputedStyle(el).backgroundColor);
+          if (lum !== null) return lum >= 148;
         }
         return false;
       }
 
       function syncAdaptiveNavbarInk() {
-        rafId = null;
-        const targets = document.querySelectorAll(
-          ".mobile-dock-btn, .orbit-brand-pill, .orbit-nav-pill button, .orbit-nav-pill a, .orbit-right-cluster button, .side-dock .dock-btn"
-        );
+        lastRun = performance.now();
+        timerId = null;
+        const isMobile = window.innerWidth <= 900;
+        const selector = isMobile
+          ? ".mobile-dock-btn, .orbit-brand-pill, .orbit-right-cluster button"
+          : ".orbit-brand-pill, .orbit-nav-pill button, .orbit-right-cluster button, .side-dock .dock-btn";
+        const targets = document.querySelectorAll(selector);
         for (let i = 0; i < targets.length; i++) {
           const el = targets[i];
-          el.classList.toggle("over-light", checkElementOverLight(el));
+          const rect = el.getBoundingClientRect();
+          if (rect.width === 0 || rect.height === 0) continue;
+          const over = isLightSurfaceAtPoint(rect.left + rect.width * 0.5, rect.top + rect.height * 0.5);
+          if (el.classList.contains("over-light") !== over) {
+            el.classList.toggle("over-light", over);
+          }
         }
       }
 
       function scheduleSync() {
-        if (rafId === null) {
-          rafId = requestAnimationFrame(syncAdaptiveNavbarInk);
+        const now = performance.now();
+        const elapsed = now - lastRun;
+        if (elapsed >= 120 && timerId === null) {
+          timerId = requestAnimationFrame(syncAdaptiveNavbarInk);
+        } else if (timerId === null) {
+          timerId = setTimeout(() => {
+            timerId = requestAnimationFrame(syncAdaptiveNavbarInk);
+          }, 120 - elapsed);
         }
         clearTimeout(settleTimer);
         settleTimer = setTimeout(() => {
           requestAnimationFrame(syncAdaptiveNavbarInk);
-        }, 160);
+        }, 180);
       }
 
       window.syncAdaptiveNavbarInk = scheduleSync;
       window.addEventListener("scroll", scheduleSync, { passive: true });
-      document.addEventListener("scroll", scheduleSync, { passive: true, capture: true });
-      window.addEventListener("touchmove", scheduleSync, { passive: true });
       window.addEventListener("touchend", scheduleSync, { passive: true });
-      window.addEventListener("wheel", scheduleSync, { passive: true });
       window.addEventListener("resize", scheduleSync, { passive: true });
-      document.addEventListener("click", () => setTimeout(scheduleSync, 60), { passive: true });
+      document.addEventListener("click", () => setTimeout(scheduleSync, 80), { passive: true });
       window.addEventListener("DOMContentLoaded", () => {
-        scheduleSync();
-        setTimeout(scheduleSync, 250);
+        requestAnimationFrame(syncAdaptiveNavbarInk);
+        setTimeout(syncAdaptiveNavbarInk, 250);
       });
-      setTimeout(scheduleSync, 120);
+      setTimeout(syncAdaptiveNavbarInk, 150);
     })();
 
     /* === EXACT-FIT HERO WORDMARK GUARD (NEVER CLIPS ON ANY PHONE) === */
@@ -6107,6 +6453,171 @@
       setTimeout(renderBdReviewDots, 200);
     });
     setTimeout(renderBdReviewDots, 150);
+
+  
+    /* === LUSION-INSPIRED EXPO-OUT SCROLL CHOREOGRAPHY + VELOCITY INERTIA === */
+    let _scrollFlowObserver = null;
+    (function initLusionScrollSkew() {
+      if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+      let lastY = window.scrollY || 0;
+      let currentSkew = 0;
+      let targetSkew = 0;
+      let rafId = null;
+
+      function tick() {
+        currentSkew += (targetSkew - currentSkew) * 0.14;
+        targetSkew *= 0.82;
+        if (Math.abs(currentSkew) < 0.01 && Math.abs(targetSkew) < 0.01) {
+          currentSkew = 0;
+          targetSkew = 0;
+          document.documentElement.style.setProperty("--lusion-skew", "0deg");
+          rafId = null;
+          return;
+        }
+        document.documentElement.style.setProperty("--lusion-skew", currentSkew.toFixed(3) + "deg");
+        rafId = requestAnimationFrame(tick);
+      }
+
+      window.addEventListener("scroll", () => {
+        const y = window.scrollY || 0;
+        const delta = y - lastY;
+        lastY = y;
+        targetSkew = Math.max(-1.05, Math.min(1.05, delta * 0.022));
+        if (!rafId) rafId = requestAnimationFrame(tick);
+      }, { passive: true });
+    })();
+
+    function initScrollFlowReveal() {
+      if (_scrollFlowObserver) {
+        _scrollFlowObserver.disconnect();
+        _scrollFlowObserver = null;
+      }
+      const root = document.getElementById("app-root");
+      if (!root) return;
+      const targets = root.querySelectorAll(
+        ".section-head, .cat-card, .product-card, .bd-review-card, .trust-strip, .detail-grid > div, .checkout-grid > div"
+      );
+      if (!targets.length) return;
+
+      const vh = window.innerHeight || 800;
+      const toObserve = [];
+      targets.forEach((el, idx) => {
+        if (el.closest("#hero-stage-wrap")) return;
+        const rect = el.getBoundingClientRect();
+        el.classList.add("scroll-reveal");
+        const colStagger = el.matches(".product-card, .cat-card, .bd-review-card") ? (idx % 4) * 52 : 0;
+        el.style.setProperty("--rv-delay", colStagger + "ms");
+        if (rect.top < vh * 0.96 && rect.bottom > 0) {
+          el.classList.add("is-revealed");
+        } else {
+          const above = rect.top < 0;
+          el.style.setProperty("--rv-y", above ? "-30px" : "36px");
+          el.style.setProperty("--rv-rx", above ? "-3.2deg" : "3.5deg");
+          el.classList.remove("is-revealed");
+        }
+        toObserve.push(el);
+      });
+
+      if (!toObserve.length) return;
+      if (!("IntersectionObserver" in window)) {
+        toObserve.forEach(el => el.classList.add("is-revealed"));
+        return;
+      }
+      _scrollFlowObserver = new IntersectionObserver((entries) => {
+        for (let i = 0; i < entries.length; i++) {
+          const entry = entries[i];
+          const target = entry.target;
+          if (entry.isIntersecting) {
+            target.classList.add("is-revealed");
+          } else {
+            const exitedTop = entry.boundingClientRect.bottom <= -10;
+            const exitedBottom = entry.boundingClientRect.top >= (window.innerHeight || 800) + 10;
+            if (exitedTop || exitedBottom) {
+              target.style.setProperty("--rv-y", exitedTop ? "-30px" : "36px");
+              target.style.setProperty("--rv-rx", exitedTop ? "-3.2deg" : "3.5deg");
+              target.classList.remove("is-revealed");
+            }
+          }
+        }
+      }, { threshold: 0.03, rootMargin: "20px 0px -12px 0px" });
+
+      toObserve.forEach(el => _scrollFlowObserver.observe(el));
+    }
+    window.addEventListener("DOMContentLoaded", () => requestAnimationFrame(initScrollFlowReveal));
+    setTimeout(initScrollFlowReveal, 80);
+
+  
+    window.addEventListener("scroll", () => {
+      const topBtn = document.getElementById("dock-top");
+      if (topBtn) topBtn.style.opacity = window.scrollY > 360 ? "1" : "0.45";
+    }, { passive: true });
+
+  
+    /* === LUSION FLOATING CAPSULE SCROLLBAR ENGINE === */
+    (function initLusionScrollbar() {
+      const wrap = document.getElementById("lusion-scrollbar");
+      const track = document.getElementById("lusion-scrollbar-track");
+      const thumb = document.getElementById("lusion-scrollbar-thumb");
+      if (!wrap || !track || !thumb) return;
+
+      let rafPending = false;
+      let dragging = false;
+
+      function updateThumb() {
+        rafPending = false;
+        const doc = document.documentElement;
+        const maxScroll = Math.max(0, doc.scrollHeight - window.innerHeight);
+        if (maxScroll <= 10) {
+          wrap.style.opacity = "0";
+          wrap.style.pointerEvents = "none";
+          return;
+        }
+        wrap.style.opacity = "1";
+        wrap.style.pointerEvents = "auto";
+        const trackH = track.clientHeight || 112;
+        const thumbH = Math.max(20, Math.min(44, Math.round((window.innerHeight / doc.scrollHeight) * trackH)));
+        thumb.style.height = thumbH + "px";
+        const progress = Math.min(1, Math.max(0, (window.scrollY || 0) / maxScroll));
+        const travel = trackH - thumbH;
+        thumb.style.transform = `translate3d(0, ${(progress * travel).toFixed(1)}px, 0)`;
+      }
+
+      function scheduleThumb() {
+        if (rafPending) return;
+        rafPending = true;
+        requestAnimationFrame(updateThumb);
+      }
+
+      function scrollToClientY(clientY) {
+        const rect = track.getBoundingClientRect();
+        const thumbH = thumb.offsetHeight || 26;
+        const usable = Math.max(1, rect.height - thumbH);
+        const rel = Math.min(1, Math.max(0, (clientY - rect.top - thumbH * 0.5) / usable));
+        const maxScroll = Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+        window.scrollTo({ top: rel * maxScroll, behavior: "auto" });
+      }
+
+      wrap.addEventListener("mousedown", (e) => {
+        dragging = true;
+        wrap.classList.add("is-dragging");
+        scrollToClientY(e.clientY);
+      });
+      window.addEventListener("mousemove", (e) => {
+        if (!dragging) return;
+        scrollToClientY(e.clientY);
+      }, { passive: true });
+      window.addEventListener("mouseup", () => {
+        if (!dragging) return;
+        dragging = false;
+        wrap.classList.remove("is-dragging");
+      });
+
+      window.syncLusionScrollbar = scheduleThumb;
+      window.addEventListener("scroll", scheduleThumb, { passive: true });
+      window.addEventListener("resize", scheduleThumb, { passive: true });
+      window.addEventListener("DOMContentLoaded", scheduleThumb);
+      setTimeout(scheduleThumb, 120);
+    })();
 
   </script>
 </body>
